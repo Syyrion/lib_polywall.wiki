@@ -1,9 +1,7 @@
-# Lua Reference
-
 A description of every function and parameter of the PolyWall class and all of its extension classes.
 
 ---
-## The Discrete Class
+# The Discrete Class
   The Discrete class is the most primitive extension class and only manages a single value of a specific type. (Common types are Numeric, Function, and Boolean.) All discrete parameters such as thickness, position, etc. have been given their own class instances which allows them to inherit values from other instances. Each of these discrete classes has five functions.
 
 * `Discrete:set(val)`  
@@ -26,11 +24,11 @@ A description of every function and parameter of the PolyWall class and all of i
     ```
 
 ---
-## The Channel Class
+# The Channel Class
 
 The Channel class contains four [Discrete Numeric](#the-discrete-class) classes, one for each color channel. It also provides some functions to modify those four Discrete classes simultaneously.
 
-### **Parameters**
+## Parameters
 These four channels are [Discrete Numeric](#the-discrete-class) classes.
 
 * `Channel.r`
@@ -50,7 +48,7 @@ These four channels are [Discrete Numeric](#the-discrete-class) classes.
   * Its default value is defined by the alpha channel of the level's main color.
 
 
-### **Functions**
+## Functions
 
 * `Channel:set(r, g, b, a)`  
   Sets the `r`, `g`, `b`, and `a` channels to `<r>`, `<g>`, `<b>`, and `<a>`, respectively.
@@ -74,7 +72,7 @@ These four channels are [Discrete Numeric](#the-discrete-class) classes.
 ## The Discrete Vertex Class
 The Discrete Vertex class is mostly just a wrapper class that packages three transformation functions and a color channel class together.
 
-### **Parameters**
+## Parameters
 
 * `DiscreteVertex.ch`
   * This is a [Channel](#the-channel-class) class.
@@ -100,7 +98,7 @@ The Discrete Vertex class is mostly just a wrapper class that packages three tra
     function (r, g, b, a, ...) return r, g, b, a end
     ```
 
-### **Functions**
+## Functions
 
 * `DiscreteVertex:result(...)`  
   Returns the `r`, `g`, `b`, and `a` channels of the channel parameter with the color transformation applied. Any arguments passed to the variadic are passed to the color transformation function starting at the 5th parameter.
@@ -108,9 +106,9 @@ The Discrete Vertex class is mostly just a wrapper class that packages three tra
 > For more on transformation functions, visit [Transformations](Transformations).
 
 ---
-## The Quad Vertex Class
+# The Quad Vertex Class
 
-### **Parameters**
+## Parameters
 
 These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
 
@@ -119,7 +117,9 @@ These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
 * `QuadVertex[2]`
 * `QuadVertex[3]`
 
-### **Functions**
+## Functions
+
+### Color Channel Management
 
 * `QuadVertex:chset(r, g, b, a)`  
   Sets all channels of all 4 verticies to `<r>`, `<g>`, `<b>`, and `<a>`.
@@ -140,9 +140,9 @@ These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
   Sets all channels of all 4 verticies to their closest inherited values.
 
 * `QuadVertex:chresult(...)`  
-  Returns 16 values: the `r`, `g`, `b`, and `a` channel values of vertex 0, then 1, then 2, and finally 3, with respective color transformations applied.
+  Returns 16 values: the `r`, `g`, `b`, and `a` channel values of vertex 0, then 1, then 2, and finally 3, with respective color transformations applied. Arguments passed to the variadic (`...`) will be passed to each of the transformations starting at the 5th argument.
 
-
+### Polar Transformation Management
 
 * `QuadVertex:polset(pol)`  
   Sets the polar transformation of all 4 verticies to `<pol>`.
@@ -159,6 +159,8 @@ These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
 * `QuadVertex:polfreeze()`  
   Sets the polar transformation of all 4 verticies to the closest inherited value.
 
+### Cartesian Transformation Management
+
 * `QuadVertex:cartset(cart)`  
   Sets the cartesian transformation of all 4 verticies to `<cart>`.
 
@@ -173,6 +175,8 @@ These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
 
 * `QuadVertex:cartfreeze()`  
   Sets the cartesian transformation of all 4 verticies to the closest inherited value.
+
+### Color Transformation Management
 
 * `QuadVertex:colset(col)`  
   Sets the color transformation of all 4 verticies to `<col>`.
@@ -190,11 +194,11 @@ These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
   Sets the color transformation of all 4 verticies to the closest inherited value.
 
 ---
-## The Dual Limit Class
+# The Dual Limit Class
 
 Limits determine the radial range where walls can appear. Walls always start at the `origin` limit (unless otherwise specified) and move towards the `extent` limit. If a wall's thickness or position causes it to exceed its limits, it is culled by those limits.
 
-### **Parameters**
+## Parameters
 These two parameters are [Discrete Numeric](#the-discrete-class) classes.  
 
 * `DualLimit.origin`
@@ -203,7 +207,7 @@ These two parameters are [Discrete Numeric](#the-discrete-class) classes.
 * `DualLimit.extent`
   * Its default value is defined by the radius of the center polygon.
 
-### **Functions**
+## Functions
 
 * `DualLimit:set(lim0, lim1)`  
   Sets the `origin` limit to `<lim0>` and the `extent` limit to `<lim1>`.
@@ -215,7 +219,7 @@ Returns the `origin` limit and the `extent` limit in that order.
   Same as above but ignores inheritance.
 
 * `DualLimit:define(lim0fn, lim1fn)`  
-  Defines the `origin` limit to `lim0fn` and the `extent` limit to `lim1fn`.
+  Defines the `origin` limit to the function `<lim0fn>` and the `extent` limit to the function `<lim1fn>`.
 
 * `DualLimit:freeze()`  
   Sets the `origin` limit and `extent` limit to their closest inherited values.
@@ -230,11 +234,11 @@ Returns both limits in order from smaller to larger.
 Returns 1 if the `origin` limit is greater than or equal to the `extent` limit, -1 otherwise.
 
 ---
-## The Dual Angle Class
+# The Dual Angle Class
 
 Angles determine the shape of walls. There are two, one for the left side and one for the right side of the wall. The `origin` angle governs the radial axis of verticies 0 and 3 while the `extent` angle governs the radial axis of verticies 1 and 2. Both angles can be offset by the `offset` parameter.
 
-### **Parameters**
+## Parameters
 These three parameters are [Discrete Numeric](#the-discrete-class) classes.  
 They all have default values of 0.
 
@@ -242,7 +246,7 @@ They all have default values of 0.
 * `DualAngle.extent`
 * `DualAngle.offset`
 
-### **Functions**
+## Functions
 
 * `DualAngle:set(a0, a1, ofs)`  
   Sets the `origin` angle, `extent` angle, and `offset` parameters to `<a0>`, `<a1>`, and `<ofs>`, respectively.
@@ -264,11 +268,13 @@ They all have default values of 0.
 
 ---
 
-## The PolyWall Class
+# The PolyWall Class
 
 The PolyWall class contains functions that operate directly on layers. They are mainly used to create, destroy, and organize layers and walls. The class also facilitates the movement and animation of walls.
 
-### **Special Objects**
+## Special Objects
+* `PolyWall[i][j] ... [k][l]`
+  * Directly indexing a layer with a number returns the corresponding sublayer. If there is no sublayer, indexing returns `nil`. This can be chained repeatedly to access any layer from the current layer.
 
 * `PolyWall.L`  
   * A table of all sublayers of the current layer. This isn't usually used in practice since directy indexing a PolyWall class with a number returns the corrsponding sublayer.
@@ -280,7 +286,7 @@ The PolyWall class contains functions that operate directly on layers. They are 
 * `PolyWall.P`
   * This is a [MockPlayer](MockPlayer) class.
 
-### **Parameters**
+## Parameters
 
 * `PolyWall.thickness`
   * This is a [Discrete Numeric](#the-discrete-class) class.
@@ -303,7 +309,7 @@ The PolyWall class contains functions that operate directly on layers. They are 
 * `PolyWall.limit`
   * This is a [Dual Limit](#the-dual-limit-class) class.
 
-### **Functions**
+## Functions
 
 >**A note about recursive functions**: Many of the functions below are recursive. This is indicated by their first argument being the `<depth>` value. This value specifies how many layers deep the function should be run relative to the current layer. For example, if the depth is `2` then the function operation will performed on every layer two layers down from the current layer. (Layers in between are unaffected.) An asterisk (*) indicates functions which are recursive.
 
@@ -386,15 +392,15 @@ Removes all layers.
   Modifies the `offset` angles of the layers `0, 1, ... , shape - 2, shape - 1` such that they are evenly distributed from 0 to 2π with angle offset `<ofs>`.
 
 * `PolyWall:proportionalize(depth, ofs, ...)` *  
-  Modifies the `origin` and `extent` angles of layers in proportion to a ratio provided in the variadic (`...`) with angle offser `<ofs>`. The range of layers affected is `0, 1, ... , #{...} - 2, #{...} - 1`. (`#{...}` symbolizes the length of the ratio). The sum of all numbers in the ratio must be greater than zero but individual numbers in the ratio can equal zero. (They'll just have an arc length of zero making them invisible.)
+  Modifies the `origin` and `extent` angles of layers in proportion to a ratio provided in the variadic (`...`) with angle offset `<ofs>`. The range of layers affected is `0, 1, ... , #{...} - 2, #{...} - 1`. (`#{...}` symbolizes the length of the ratio). The sum of all numbers in the ratio must be greater than zero but individual numbers in the ratio can equal zero. (They'll just have an arc length of zero making them invisible.)
 
 ### Wall Movement and Animation
 
 * `PolyWall:advance(depth, mFrameTime)` *  
-  Advances the `position` of all walls according to `speed` and `direction`. Does not update wall positions.
+  Advances the `position` of all walls according to `speed` and direction. Does not update wall positions.
 
 * `PolyWall:step(depth, ...)` *  
-  Updates all wall positions according to `position`, `thickness`, and `direction`. Any `polar` and `cartesian` transformation functions are also applied. Any arguments provided in the variadic (`...`) are sent to the transformation functions. Note that all transformations recieve the same arguments.
+  Updates all wall positions according to `position`, `thickness`, and direction. Any polar and cartesian transformation functions are also applied. Any arguments provided in the variadic (`...`) are sent to the transformation functions. Note that all transformations recieve the same arguments.
 
 * `PolyWall:move(depth, mFrameTime, ...)` *  
   Union of `advance` and `step`.
