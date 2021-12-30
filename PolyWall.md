@@ -2,9 +2,6 @@
 
 A description of every function and parameter of the PolyWall class and all of its extension classes.
 
-## Table of Contents
-
-
 ---
 ## The Discrete Class
   The Discrete class is the most primitive extension class and only manages a single value of a specific type. (Common types are Numeric, Function, and Boolean.) All discrete parameters such as thickness, position, etc. have been given their own class instances which allows them to inherit values from other instances. Each of these discrete classes has five functions.
