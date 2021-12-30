@@ -275,7 +275,7 @@ The PolyWall class contains functions that operate directly on layers. They are 
 
 * `PolyWall.W`
   * A table of all walls contained in the current layer. Every wall has a unique table as a key and a primitive layer as its value.
-  > For more on wall keys, visit [Walls](Walls)
+> For more on wall keys, visit [Walls](Walls)
 
 * `PolyWall.P`
   * This is a [MockPlayer](MockPlayer) class.
