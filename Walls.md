@@ -2,22 +2,32 @@
 
 > Note that the descriptions here do not account for transformations as they can completely change the behavior of this system.
 
----
+- [Positioning](#positioning)
+  - [Leading Edge | Line (V0, V1)](#leading-edge--line-v0-v1)
+  - [Side Edges | Line (V0, V3), Line (V1, V2)](#side-edges--line-v0-v3-line-v1-v2)
+  - [Rear Edge | Line (V2, V3)](#rear-edge--line-v2-v3)
+  - [Culling](#culling)
+- [Movement](#movement)
+- [Storage and Retreval](#storage-and-retreval)
+  - [Keys](#keys)
+  - [Values](#values)
+- [Cheat Sheet](#cheat-sheet)
+
 # Positioning
 
 > The four verticies of the walls are referred to as V0, V1, V2, and V3.
 
 The area where a wall can exist is always bound by two angles and two limits.
 
-## Leading Edge | Line(V0, V1)
+## Leading Edge | Line (V0, V1)
 
 The leading edge is always at the exact position of the wall i.e. the radial distance of points V0 or V1 (they're always equal).
 
-## Side Edges | Line(V0, V3), Line(V1, V2)
+## Side Edges | Line (V0, V3), Line (V1, V2)
 
 The two side edges of a wall always coincide with a radial axis. The line (V0, V3) always coincides with the radial axis defined by the origin angle, and the line (V1, V2) always coincides with the radial axis defined by the extent angle.
 
-## Rear Edge | Line(V2, V3)
+## Rear Edge | Line (V2, V3)
 
 The position of the rear edge is defined by both the position and thickness. Its position is the wall's position plus or minus the thickness. Whether it's plus or minus depends on where the  origin limit is placed and is explained below.
 

@@ -1,6 +1,34 @@
 **A description of every function and parameter of the PolyWall class and all of its extension classes.**
 
----
+- [The Discrete Class](#the-discrete-class)
+- [The Channel Class](#the-channel-class)
+  - [Parameters](#parameters)
+  - [Functions](#functions)
+- [The Discrete Vertex Class](#the-discrete-vertex-class)
+  - [Parameters](#parameters-1)
+  - [Functions](#functions-1)
+- [The Quad Vertex Class](#the-quad-vertex-class)
+  - [Parameters](#parameters-2)
+  - [Functions](#functions-2)
+    - [Color Channel Management](#color-channel-management)
+    - [Polar Transformation Management](#polar-transformation-management)
+    - [Cartesian Transformation Management](#cartesian-transformation-management)
+    - [Color Transformation Management](#color-transformation-management)
+- [The Dual Limit Class](#the-dual-limit-class)
+  - [Parameters](#parameters-3)
+  - [Functions](#functions-3)
+- [The Dual Angle Class](#the-dual-angle-class)
+  - [Parameters](#parameters-4)
+  - [Functions](#functions-4)
+- [The PolyWall Class](#the-polywall-class)
+  - [Special Objects](#special-objects)
+  - [Parameters](#parameters-5)
+  - [Functions](#functions-5)
+    - [Layer Creation and Deletion](#layer-creation-and-deletion)
+    - [Wall Creation and Deletion](#wall-creation-and-deletion)
+    - [Layer Organization and Arrangement](#layer-organization-and-arrangement)
+    - [Wall Movement and Animation](#wall-movement-and-animation)
+
 # The Discrete Class
   The Discrete class is the most primitive extension class and only manages a single value of a specific type. (Common types are Numeric, Function, and Boolean.) All discrete parameters such as thickness, position, etc. have been given their own class instances which allows them to inherit values from other instances. Each of these discrete classes has five functions.
 
@@ -69,7 +97,7 @@ These four channels are [Discrete Numeric](#the-discrete-class) classes.
   Sets the `r`, `g`, `b`, and `a` channels to their closest inherited values.
 
 ---
-## The Discrete Vertex Class
+# The Discrete Vertex Class
 The Discrete Vertex class is mostly just a wrapper class that packages three transformation functions and a color channel class together.
 
 ## Parameters
