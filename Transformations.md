@@ -18,9 +18,9 @@ Transformations provide a method to completely customize the behavior of walls. 
 >   Runs the transformation function with any arguments passed to the variadic. This function is equivalent to running:
 >   
 >   ```lua
->   DiscreteTransform:get()(...)
+>   DiscreteTransform:get()(<...>)
 >   ```
->   The variadic in the above snippet symbolizes any relevant parameters that might be passed to the transformation function.
+>   The variadic in the above example represents any relevant parameters that might be passed to the transformation function.
 
 
 # Positional Transformations
