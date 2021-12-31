@@ -1,4 +1,4 @@
-A guide to how walls are positioned and moved.
+**A guide to how walls are positioned and moved.**
 
 > Note that the descriptions here do not account for transformations as they can completely change the behavior of this system.
 
@@ -55,12 +55,9 @@ The values are primitive layers which only store information needed for walls to
 > local key = PolyWall:sWall() -- Create a wall.
 > PolyWall.W[key].vertex:chset(255, 255, 255, 255) -- Set its color to white.
 > ```
-> Modifying multiple wall parameters. (For this example, there is only one sublayer with index 0.)
+> This can be shortened to one line
 > ```lua
-> local keys = {PolyWall:sWall()} -- Create a walls on all sub layers.
-> for _, v in pairs(keys) do
->   PolyWall[0].W[key].speed:set(80) -- Set speeds to 80.
-> end
+> PolyWall.W[PolyWall:sWall()].vertex:chset(255, 255, 255, 255)
 > ```
 > Remember that you can also immediately initialize walls with parameters upon creation. See [PolyWall](PolyWall).
 

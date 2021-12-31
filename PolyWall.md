@@ -1,4 +1,4 @@
-A description of every function and parameter of the PolyWall class and all of its extension classes.
+**A description of every function and parameter of the PolyWall class and all of its extension classes.**
 
 ---
 # The Discrete Class
@@ -386,7 +386,7 @@ Removes all layers.
   Creates `<n>` layers with indicies `0, 1, ... , n - 2, n - 1`.
 
 * `PolyWall:regularize(depth, shape, ofs)` *  
-  Modifies the `origin` and `extent` angles of the layers `0, 1, ... , shape - 2, shape - 1` such that they take the shape of a regular polygon with angle offset `<ofs>`. Any layers that aren't included in the sequence are ignored.
+  Modifies the `origin` and `extent` angles of the layers `0, 1, ... , shape - 2, shape - 1` such that they take the shape of a regular polygon with angle offset `<ofs>`. Any layers that aren't included in the sequence are ignored. The `<shape>` parameter must be a valid side count, otherwise it will default to the level's current side count.
 
 * `PolyWall:distribute(depth, shape, ofs)` *  
   Modifies the `offset` angles of the layers `0, 1, ... , shape - 2, shape - 1` such that they are evenly distributed from 0 to 2π with angle offset `<ofs>`.
