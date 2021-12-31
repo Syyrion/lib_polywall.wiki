@@ -84,7 +84,7 @@ PW[2]:proportionalize(0, 0.5, 2, 2, 2, 2, 1) -- Ratio of 2:2:2:2:1
 
 # Overriding `cWall()`
 
-Overriding the default `cWall()` function will change it's behavior of all patterns that use it. This is desireable if you want to use PolyWalls with normal pattern functions without having to rewrite all of the functions.
+Overriding the default `cWall()` function will change it's behavior in all patterns that use it. This is desireable if you want to use PolyWalls with normal pattern functions without having to rewrite all of the functions.
 
 Create a new `cWall()` function at the initialization of a level script to override it's functionality.
 > Remember to use `t_eval()` for non-timeline functions.
