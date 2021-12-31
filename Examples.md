@@ -88,6 +88,8 @@ PW[2]:template(0, 5)
 PW[2]:proportionalize(0, 0.5, 2, 2, 2, 2, 1) -- Ratio of 2:2:2:2:1
 ```
 
+# Creating Walls
+
 # Overriding `cWall()`
 
 Overriding the default `cWall()` function will change it's behavior in all patterns that use it. This is desireable if you want to use PolyWalls with normal pattern functions without having to rewrite all of the functions.
@@ -104,6 +106,8 @@ end
 > PolyWall has no "sides" system like the previous version. Each "side" is it's own layer that must be indexed to create walls on specific sides.  
 > 
 > To prevent indexing out of bounds and restore the cyclic nature of side indicies, use a modulo (`%`) with the corresponding correct side count.
+
+# Why are there 8 Animation Functions?
 
 # Freezing Parameters
 

@@ -427,3 +427,5 @@ Removes all layers.
 
 * `PolyWall:sort(depth, descending)` *  
   Sorts wall CW handles such that lower numbered handles are moved to lower layers and higher numbered handles to higher layers. The order can be reversed by setting the `<decending>` parameter to true. Enables wall layering based on layer indicies. Only affects currently existing walls so this function should be run regularly to maintain proper layering. (However, do not run this function too frequently as it is very computationally expensive.) Layering of walls within a single layer is unstable and will very likely change.
+
+> **WARNING**: Sorting does not update the collision state of walls so solid and non-solid walls will get shuffled around. This problem will be addressed in a future update.
