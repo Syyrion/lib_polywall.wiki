@@ -61,6 +61,12 @@ PW:template(2, 4)
 ```
 This creates 2 layers on the root layer. Then it creates 3 layers on each of those 2 layers for a total of 6 new layers. Then on each of those 6 layers, 4 new layers are created for a total of 24 new layers.
 
+**Resulting structure:**
+
+<p align="center">    
+    <img src="images/recursiveexample.png">
+</p>
+
 # Regularized Walls
 
 Set up a regular hexagon on the root layer.
