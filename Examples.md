@@ -68,7 +68,7 @@ Set up a regular hexagon on the root layer.
 PW:template(0, 6)
 PW:regularize(0, 6)
 ```
-Set up regular triangles on all sublayers 2 layers down from the root layer with angle offset -0.25 radians
+Set up regular triangles on all sublayers 2 layers down from the root layer with an angle offset of -0.25 radians
 ```lua
 PW:template(2, 3)
 PW:regularize(2, 3, -0.25)
