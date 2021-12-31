@@ -109,21 +109,21 @@ The Discrete Vertex class is mostly just a wrapper class that packages three tra
   * This is a [Discrete Function](#the-discrete-class) class.
   * Its default value is the function:
     ```lua
-    function (r, a, ...) return r, a end
+    function (r, a) return r, a end
     ```
 * `DiscreteVertex.cart`
   * The cartesian transformation parameter.
   * This is a [Discrete Function](#the-discrete-class) class.
   * Its default value is the function:
     ```lua
-    function (x, y, ...) return x, y end
+    function (x, y) return x, y end
     ```
 * `DiscreteVertex.col`
   * The color transformation parameter.
   * This is a [Discrete Function](#the-discrete-class) class.
   * Its default value is the function:
     ```lua
-    function (r, g, b, a, ...) return r, g, b, a end
+    function (r, g, b, a) return r, g, b, a end
     ```
 
 ## Functions

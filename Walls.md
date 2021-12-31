@@ -45,7 +45,7 @@ A wall will always start at the origin limit (unless otherwise specified) and mo
 > ### Negative Speeds
 > If the wall has a negative speed, it will move in the reverse direction, but still spawns at the origin limit. However this usually isn't desireable as the wall will spawn at the origin limit and immedietly go completely out of bounds causing it to never appear. A better method is to call `DualLimit:swap()` to switch the locations of the the limits which flips the forward direction.
 
-> **Important**: The position parameter of a wall always inherits its value from the current layer's origin limit parameter, NOT the previous layer's position like most other parameters. This has the effect of having walls automatically know where to start their movement when spawned even if the origin limit is changed.
+> **IMPORTANT**: The position parameter of a wall always inherits its value from the current layer's origin limit parameter, NOT the previous layer's position like most other parameters. This has the effect of having walls automatically know where to start their movement when spawned even if the origin limit is changed.
 
 # Storage and Retreval
 
