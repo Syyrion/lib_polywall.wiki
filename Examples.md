@@ -43,7 +43,7 @@ PW[2].vertex:chset(255, 0, 0, 255)
 
 Set the cartesian transformation of vertex 0 of layer 4.
 ```lua
-PW[4].vertex[0].pol:set(function(x, y) return x * 0.5, x * 0.5 end)
+PW[4].vertex[0].pol:set(function(x, y) return x * 0.5, y * 0.5 end)
 ```
 
 Get the alpha channel of vertex 2 of layer 2, -1.
