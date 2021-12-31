@@ -328,7 +328,7 @@ The PolyWall class contains functions that operate directly on layers. They are 
   | `<p>` | `position`
   | `<r>` | Red channel (all verticies)
   | `<g>` | Green channel (all verticies)
-  | `<b>` | Blue channel(all verticies)
+  | `<b>` | Blue channel (all verticies)
   | `<a>` | Alpha channel (all verticies)
   | `<pol>` | Polar transformation (all verticies)
   | `<cart>` | Cartesian transformation (all verticies)
