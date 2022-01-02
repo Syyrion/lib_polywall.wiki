@@ -1,4 +1,19 @@
-**A catalog of common layer/wall setups**
+**A catalog of common layer and wall setups.**
+
+- [Creating a New PolyWall Instance](#creating-a-new-polywall-instance)
+- [Creating and Indexing Layers](#creating-and-indexing-layers)
+- [Configuring Layers](#configuring-layers)
+- [Creating Layers *Fast*](#creating-layers-fast)
+- [Regularized Walls](#regularized-walls)
+- [Proportionalized Walls](#proportionalized-walls)
+- [Creating Walls](#creating-walls)
+- [Overriding `cWall()`](#overriding-cwall)
+- [Why are there 8 Animation Functions?](#why-are-there-8-animation-functions)
+- [Freezing Parameters](#freezing-parameters)
+- [Fake Polygons](#fake-polygons)
+- [Defining Parameters](#defining-parameters)
+- [The SPL Effect](#the-spl-effect)
+
 # Creating a New PolyWall Instance
 
 Create a new instance of PolyWall and assign it to a variable.
@@ -105,7 +120,7 @@ end
 ```
 > PolyWall has no "sides" system like the previous version. Each "side" is it's own layer that must be indexed to create walls on specific sides.  
 > 
-> To prevent indexing out of bounds and restore the cyclic nature of side indicies, use a modulo (`%`) with the corresponding correct side count.
+> To prevent indexing out of bounds and restore the cyclic nature of side indicies, use a modulo operator (`%`) with the corresponding correct side count.
 
 # Why are there 8 Animation Functions?
 

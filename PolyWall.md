@@ -339,7 +339,7 @@ The PolyWall class contains functions that operate directly on layers. They are 
 
 ## Functions
 
->**A note about recursive functions**: Many of the functions below are recursive. This is indicated by their first argument being the `<depth>` value. This value specifies how many layers deep the function should be run relative to the current layer. For example, if the depth is `2` then the function operation will performed on every layer two layers down from the current layer. (Layers in between are unaffected.) An asterisk (*) indicates functions which are recursive.
+>**A note about recursive functions**: Many of the functions below are recursive. This is indicated by their first argument being the `<depth>` value. This value specifies how many layers deep the function should be run relative to the current layer. For example, if the depth is `2` then the function operation will performed on every layer two layers down from the current layer. Layers in between are unaffected with the exception of `PolyWall:sort(depth, descending)`. An asterisk (*) indicates functions which are recursive.
 
 ### Layer Creation and Deletion
 
@@ -454,6 +454,8 @@ Removes all layers.
 > For more on how to pass arguments to transformation functions, visit [Transformations](Transformations).
 
 * `PolyWall:sort(depth, descending)` *  
-  Sorts wall CW handles such that lower numbered handles are moved to lower layers and higher numbered handles to higher layers. The order can be reversed by setting the `<decending>` parameter to true. Enables wall layering based on layer indicies. Only affects currently existing walls so this function should be run regularly to maintain proper layering. (However, do not run this function too frequently as it is very computationally expensive.) Layering of walls within a single layer is unstable and will very likely change.
+  Sorts wall CW handles such that lower numbered handles are moved to lower layers and higher numbered handles to higher layers. The order can be reversed by setting the `<decending>` parameter to true. Enables wall layering based on layer indicies. Only affects currently existing walls so this function should be run regularly to maintain proper layering. (However, do not run this function too frequently as it is very computationally expensive.) Layering of walls within a single layer is unstable and will very likely change. MockPlayers are also affected and will always be prioritized above walls within their own layers. Layers closer to the root layer are prioritized above deeper layers.
+
+> **IMPORTANT**: This is the only function that affects layers in between the current layer and all layers `<depth>` layers deep.
 
 > **WARNING**: Sorting does not update the collision state of walls so solid and non-solid walls will get shuffled around. This problem will be addressed in a future update.
