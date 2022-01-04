@@ -254,6 +254,7 @@ Returns the `origin` limit and the `extent` limit in that order.
 
 * `DualLimit:swap()`  
 Swaps the values of each limit. This causes the direction of walls to reverse.
+> **WARNING**: Swapping does not swap parameter definition functions. Parameters that are defined by a function are unaffected by swapping. This will be addressed in a future update.
 
 * `DualLimit:order()`  
 Returns both limits in order from smaller to larger.
