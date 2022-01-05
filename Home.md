@@ -13,4 +13,15 @@ Features include:
 
 The most powerful custom wall library. Replaces Imposter Walls.
 
+**To Import**, add this to the pack dependency list:
+```json
+{
+    "disambiguator": "library_polywall",
+    "name": "polywall",
+    "author": "syyrion",
+    "min_version": /* <version number> */
+}
+```
+
+
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2453200290)
