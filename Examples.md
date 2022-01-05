@@ -10,7 +10,6 @@
 - [Overriding `cWall()`](#overriding-cwall)
 - [Why are there 9 Animation Functions?](#why-are-there-9-animation-functions)
 - [Freezing Parameters](#freezing-parameters)
-- [Fake Polygons](#fake-polygons)
 - [Defining Parameters](#defining-parameters)
 - [The SPL Effect](#the-spl-effect)
 
@@ -180,9 +179,6 @@ function onIncrement()
     t_eval([[PW.speed:freeze()]]) -- Reset the speed parameter.
 end
 ```
-
-# Fake Polygons
-
 # Defining Parameters
 
 Defining parameters allows the library to dynamically get values by customizing the `get` functions. This is most effective when used with values that change often. For example:
