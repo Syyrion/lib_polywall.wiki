@@ -376,6 +376,9 @@ The PolyWall class contains functions that operate directly on layers. They are 
 * `PolyWall:add(n, ...)` †  
   Creates a new layer with numerical index `<n>` and links it to the current layer.
 
+* `PolyWall:radd(depth, n, ...)` * †  
+  Same as `add` but acts recursively.
+
 * `PolyWall:rmLayer(n)`  
   Removes layer `<n>` of the current layer. All sublayers and walls are also destroyed.
 
