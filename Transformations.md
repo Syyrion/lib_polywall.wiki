@@ -117,7 +117,7 @@ Cartesian Transformation with dummy variable:
 function(x, y, _, t) return x, y + t end
 ```
 
-Then call the animation function with two custom paramters, `<customParameter0>` and `<customParameter1>`:
+Then call the animation function with two custom parameters, `<customParameter0>` and `<customParameter1>`:
 
 ```lua
 PolyWall:move(<depth>, <mFrameTime>, <customParameter0>, <customParameter1>)

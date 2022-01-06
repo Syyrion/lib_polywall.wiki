@@ -151,7 +151,7 @@ The 9 animation functions: `advance`, `step`, `move`, `tint`, `fill`, `shade`, `
   Visually updates wall colors.
 
 * `shade`  
-  Does both `fill` and `shade` one after another.
+  Does both `tint` and `fill` one after another.
 
 * `arrange`  
   Union of `advance` and `tint`. This performs an internal update but keeps everything looking visually the same.
