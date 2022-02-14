@@ -122,9 +122,9 @@ Create a new `cWall()` function at the initialization of a level script to overr
 > Remember to use `t_eval()` for non-timeline functions.
 ```lua
 function cWall(side)
-    t_eval([[
+    t_eval(([[
         PW[%d]:sWall()
-    ]]:format(side % l_getSides()))
+    ]]):format(side % l_getSides()))
 end
 ```
 > PolyWall has no "sides" system like the previous version. Each "side" is it's own layer that must be indexed to create walls on specific sides.  
