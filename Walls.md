@@ -53,7 +53,7 @@ Every layer contains a unique table which stores information for walls. This tab
 
 ## Keys
 
-The keys are tables with a single entry `'K'` which contains the CW handle of the corresponding wall. Any wall creation function will return one of these tables for every wall which was created in a tuple.
+The keys are tables with a single entry `'K'` which contains the CW handle of the corresponding wall. If the `<depth>` paramter for any wall creation function is zero, it will return one of these tables.
 
 ## Values
 
