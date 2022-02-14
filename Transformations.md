@@ -1,4 +1,4 @@
-**A explaination for how lambda trandformation functions work.**
+**A explaination for how lambda transformation functions work.**
 
 ---
 
