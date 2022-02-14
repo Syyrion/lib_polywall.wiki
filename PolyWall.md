@@ -412,6 +412,9 @@ Removes all layers.
 * `PolyWall:pivotBorder(depth, r, g, b, a, pol, cart, col, a0, a1, ofs)` * †  
   Creates a non-solid imitation of a section of the center polygon border.
 
+* `PolyWall:hasWalls(depth)` *  
+  Returns true if any layer `<depth>` layers down has one or more walls.
+
 ### Layer Organization and Arrangement
 
 * `PolyWall:template(depth, n, ...)` *  
