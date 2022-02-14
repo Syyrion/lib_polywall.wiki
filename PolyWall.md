@@ -394,7 +394,7 @@ Removes all layers.
   Removes all walls.
 
 * `PolyWall:wall(depth, t, ...)` * †  
-  Creates walls. The mode `<t>` can be one of three strings `'s'`, `'n'`, or `'d'` indicating the type of wall to be spawned. Returns the keys of all created walls.
+  Creates walls. The mode `<t>` can be one of three strings `'s'`, `'n'`, or `'d'` indicating the type of wall to be spawned. If depth is zero, returns the key of the created wall.
 
 * `PolyWall:sWall(depth, ...)` * †  
   Creates a standard wall. If depth is zero, returns the key of the created wall.
