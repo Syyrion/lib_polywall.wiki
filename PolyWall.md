@@ -397,13 +397,13 @@ Removes all layers.
   Creates walls. The mode `<t>` can be one of three strings `'s'`, `'n'`, or `'d'` indicating the type of wall to be spawned. Returns the keys of all created walls.
 
 * `PolyWall:sWall(depth, ...)` * †  
-  Creates a standard wall. Returns the keys of all created walls.
+  Creates a standard wall. If depth is zero, returns the key of the created wall.
 
 * `PolyWall:nWall(depth, ...)` * †  
-  Creates a non-solid wall. Returns the keys of all created walls.
+  Creates a non-solid wall. If depth is zero, returns the key of the created wall.
 
 * `PolyWall:dWall(depth, ...)` * †  
-  Creates a deadly wall. Returns the keys of all created walls.
+  Creates a deadly wall. If depth is zero, returns the key of the created wall.
 > For more on wall keys, visit [Walls](Walls)
 
 * `PolyWall:pivotCap(depth, r, g, b, a, pol, cart, col, a0, a1, ofs)` * †  
