@@ -13,6 +13,8 @@ Features include:
 
 The most powerful custom wall library. Replaces Imposter Walls.
 
+[**Steam Workshop**](https://steamcommunity.com/sharedfiles/filedetails/?id=2453200290)
+
 **To Import**, add this to the pack dependency list:
 ```json
 {
@@ -22,6 +24,3 @@ The most powerful custom wall library. Replaces Imposter Walls.
     "min_version": /* <version number> */
 }
 ```
-
-
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2453200290)
