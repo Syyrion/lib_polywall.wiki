@@ -162,7 +162,7 @@ The 9 animation functions: `advance`, `step`, `move`, `tint`, `fill`, `shade`, `
 * `draw`  
   Union of `arrange` and `update`. Does all of the above.
 
-Animation functions with an `<mFrametime>` argument are usually called continuously in `onUpdate` or `onInput`.
+Animation functions with an `<mFrameTime>` argument are usually called continuously in `onUpdate` or `onInput`.
 
 # Freezing Parameters
 
