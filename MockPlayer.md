@@ -1,7 +1,5 @@
 **The MockPlayer Class is an extension class of the PolyWall class but is more advanced than other extensions.**
 
-# The MockPlayer Class
-
 MockPlayers are non-solid fake players that can be customized and transformed. The MockPlayer class is an extension class, similar to the parameter classes, but is much more advanced and behaves in a similar way to the PolyWall class as it contains its own layer system. However, the MockPlayer class has no ability to create or destroy these layers as that is only reserved for the PolyWall class. In practice, the PolyWall class ensures that the layer system of its MockPlayer extension is exactly the same as itself. This layer system is used so that MockPlayer functions can also be recursive.
 
 ## Special Objects
