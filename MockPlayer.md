@@ -81,11 +81,11 @@ MockPlayers are non-solid fake players that can be customized and transformed. T
 
 * `MockPlayer:wremove(key)`  
   Removes a MockPlayer with key `<key>`.  
-  **Legacy Name:** `rmWall`
+  **Legacy name:** `rmWall`
 
 * `MockPlayer:wxremove(depth)` *  
   Removes all MockPlayers.  
-  **Legacy Name:** `rrmWall`
+  **Legacy name:** `rrmWall`
 
 * `MockPlayer:step(depth, mFocus, ...)` *  
   Updates the location of MockPlayers. If `<mFocus>` is true, MockPlayers will be shrunk accordingly. Any arguments provided in the variadic (`...`) are sent to the transformation functions. Note that all transformations recieve the same arguments.

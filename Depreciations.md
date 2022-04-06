@@ -5,4 +5,4 @@ Features that are depreciated are no longer fully supported. To give time for pa
 ## Log
 
 * Everything contained within the files `basewall.lua`, `polywall.lua`, `arcwall.lua`, and `mock.lua`.
-  * Support expires in late 2022.
+  * Support expires in 12/31/2022.

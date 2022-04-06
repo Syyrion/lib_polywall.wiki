@@ -381,24 +381,24 @@ The PolyWall class contains functions that operate directly on layers. They are 
 
 * `PolyWall:remove(n)`  
   Removes layer `<n>` of the current layer. All sublayers and walls are also destroyed.  
-  **Legacy Name:** `rmLayer`
+  **Legacy name:** `rmLayer`
 
 * `PolyWall:rremove(depth, n)`  
   Similar to `remove` but acts recursively.
 
 * `PolyWall:xremove(depth)` *  
   Removes all layers.  
-  **Legacy Name:** `rrmLayer`
+  **Legacy name:** `rrmLayer`
 
 ### Wall Creation and Deletion
 
 * `PolyWall:wremove(key)`  
   Removes a wall of the current layer with key `<key>`.  
-  **Legacy Name:** `rmWall`
+  **Legacy name:** `rmWall`
 
 * `PolyWall:wxremove(depth)` *  
   Removes all walls.  
-  **Legacy Name:** `rrmWall`
+  **Legacy name:** `rrmWall`
 
 * `PolyWall:wall(depth, t, ...)` * †  
   Creates walls. The mode `<t>` can be one of three strings `'s'`, `'n'`, or `'d'` indicating the type of wall to be spawned. If depth is zero, returns the key of the created wall.
