@@ -21,6 +21,6 @@ The most powerful custom wall library. Replaces Imposter Walls.
     "disambiguator": "library_polywall",
     "name": "polywall",
     "author": "syyrion",
-    "min_version": /* <version number> */
+    "min_version": 2201
 }
 ```
