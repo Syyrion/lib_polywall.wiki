@@ -1,5 +1,5 @@
 <p align="center">    
-    <img src="images/polywall.png">
+    <img src="images/polywall.png" height="200">
 </p>
 
 * [Home](Home)
