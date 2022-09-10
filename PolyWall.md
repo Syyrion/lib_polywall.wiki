@@ -161,14 +161,11 @@ These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
 * `QuadVertex:chrawget()`  
   Same as above but ignores inheritance.
 
-* `QuadVertex:chdefine(rfn, gfn, bfn, afn)`  
-  Defines all channels of all 4 verticies to the functions `<rfn>`, `<gfn>`, `<bfn>`, and `<afn>`.
+* `QuadVertex:chdefine(fn)`  
+  Defines all 4 verticies to the function `<fn>`.
   
 * `QuadVertex:chfreeze()`  
   Sets all channels of all 4 verticies to their closest inherited values.
-
-* `QuadVertex:chresult(...)`  
-  Returns 16 values: the `r`, `g`, `b`, and `a` channel values of vertex 0, then 1, then 2, and finally 3, with respective color transformations applied. Arguments passed to the variadic (`...`) will be passed to each of the transformations starting at the 5th argument.
 
 ### Polar Transformation Management
 
@@ -438,34 +435,14 @@ The PolyWall class contains functions that operate directly on layers. They are 
 
 ### Wall Movement and Animation
 
-* `PolyWall:advance(depth, mFrameTime)` *  
-  Advances the `position` of all walls according to `speed` and direction. Does not update wall positions.
+* `PolyWall:move(depth, mFrameTime)` *  
+  Advances and updates all wall positions according to `position`, `thickness`, and direction. Any polar and cartesian transformation functions are applied, in that order.
 
-* `PolyWall:step(depth, ...)` *  
-  Updates all wall positions according to `position`, `thickness`, and direction. Any polar and cartesian transformation functions are also applied. Any arguments provided in the variadic (`...`) are sent to the transformation functions. Note that all transformations recieve the same arguments.
+* `PolyWall:fill(depth)` *  
+  Updates wall colors. Any color transformations are also applied.
 
-* `PolyWall:move(depth, mFrameTime, ...)` *  
-  Union of `advance` and `step`.
-
-* `PolyWall:tint(depth, r, g, b, a)` *  
-  Changes the color values of all verticies of all walls to `<r>`, `<g>`, `<b>`, and `<a>`. Does not update wall colors.
-
-* `PolyWall:fill(depth, ...)` *  
-  Updates wall colors. Any `color` transformations are also applied. Any arguments provided in the variadic (`...`) are sent to the transformation functions. Note that all transformations recieve the same arguments.
-
-* `PolyWall:shade(depth, r, g, b, a, ...)` *  
-  Union of `tint` and `fill`.
-
-* `PolyWall:arrange(depth, mFrameTime, r, g, b, a)` *  
-  Union of `advance` and `tint`.
-
-* `PolyWall:update(depth, ...)` *  
-  Union of `step` and `fill`.
-
-* `PolyWall:draw(depth, mFrameTime, r, g, b, a, ...)` *  
-  Union of `arrange` and `update`. Any arguments provided in the variadic (`...`) are sent to the transformation functions. Note that all transformations recieve the same arguments.
-
-> For more on how to pass arguments to transformation functions, visit [Transformations](Transformations).
+* `PolyWall:run(depth, mFrameTime)` *  
+  Union of `move` and `fill`. Color transformations applied by this function have access to polar and cartesian coordinate information. A more detailed description of this functionailty is provided in [Transformations](Transformations).
 
 * `PolyWall:sort(depth, descending)` *  
   Sorts wall CW handles such that lower numbered handles are moved to lower layers and higher numbered handles to higher layers. The order can be reversed by setting the `<decending>` parameter to true. Enables wall layering based on layer indicies. Only affects currently existing walls so this function should be run regularly to maintain proper layering. (However, do not run this function too frequently as it is very computationally expensive.) Layering of walls within a single layer is unstable and will very likely change. MockPlayers are also affected and will always be prioritized above walls within their own layers. Layers closer to the root layer are prioritized above deeper layers.

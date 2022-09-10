@@ -7,7 +7,7 @@
   - [Polar Transformations](#polar-transformations)
   - [Cartesian Transformations](#cartesian-transformations)
 - [Color Transformations](#color-transformations)
-- [Custom Parameters](#custom-parameters)
+- [Custom Parameters (**Depreciated**)](#custom-parameters-depreciated)
   - [Specifying Unique Parameters for Different Transformations](#specifying-unique-parameters-for-different-transformations)
 
 # Introduction
@@ -60,7 +60,15 @@ Below is the no-operation color transformation. It takes the color channels `<r>
 function(r, g, b, a) return r, g, b, a end
 ```
 
-# Custom Parameters
+If the `run` function is being used, polar and cartesian coordinate information is passed to the color transformation as shown below. This allows for the color of a wall vertex to change depending on its location.
+
+```lua
+function(r, g, b, a, radius, angle, x, y) return r, g, b, a end
+```
+
+> **Note:** If the `fill` function is used, these extra parameters are not provided.
+
+# Custom Parameters (**Depreciated**)
 
 Certain functions from the [PolyWall](PolyWall) class that handle animating walls include a variadic which allows them to pass custom parameters to transformation functions. These functions are:
 

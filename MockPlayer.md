@@ -87,17 +87,11 @@ MockPlayers are non-solid fake players that can be customized and transformed. T
   Removes all MockPlayers.  
   **Legacy name:** `rrmWall`
 
-* `MockPlayer:step(depth, mFocus, ...)` *  
-  Updates the location of MockPlayers. If `<mFocus>` is true, MockPlayers will be shrunk accordingly. Any arguments provided in the variadic (`...`) are sent to the transformation functions. Note that all transformations recieve the same arguments.
+* `MockPlayer:move(depth, mFocus)` *  
+  Updates the location of MockPlayers. If `<mFocus>` is true, MockPlayers will be shrunk accordingly. Any polar and cartesian transformations are also applied, in that order.
 
-* `MockPlayer:tint(depth, r, g, b, a)` *  
-  Changes the color values of all verticies of all MockPlayers to `<r>`, `<g>`, `<b>`, and `<a>`. Does not update wall colors.
+* `MockPlayer:fill(depth)` *  
+  Updates MockPlayer colors. Any color transformations applied.
 
-* `MockPlayer:fill(depth, ...)` *  
-  Updates MockPlayer colors. Any `color` transformations are also applied. Any arguments provided in the variadic (`...`) are sent to the transformation functions. Note that all transformations recieve the same arguments.
-
-* `MockPlayer:shade(depth, r, g, b, a, ...)` *  
-  Union of `tint` and `fill`.
-
-* `MockPlayer:draw(depth, mFocus, r, g, b, a, ...)` *  
-  Union of `step` and `shade`.
+* `PolyWall:run(depth, mFrameTime)` *  
+  Union of `move` and `fill`. Color transformations applied by this function have access to polar and cartesian coordinate information. A more detailed description of this functionailty is provided in [Transformations](Transformations).

@@ -8,7 +8,6 @@
 - [Proportionalized Walls](#proportionalized-walls)
 - [Creating Walls](#creating-walls)
 - [Overriding `cWall()`](#overriding-cwall)
-- [Why are there 9 Animation Functions?](#why-are-there-9-animation-functions)
 - [Freezing Parameters](#freezing-parameters)
 - [Defining Parameters](#defining-parameters)
 - [The SPL Effect](#the-spl-effect)
@@ -130,40 +129,7 @@ end
 > PolyWall has no "sides" system like the previous version. Each "side" is it's own layer that must be indexed to create walls on specific sides.  
 > 
 > To prevent indexing out of bounds and restore the cyclic nature of side indicies, use a modulo operator (`%`) with the corresponding correct side count.
-
-# Why are there 9 Animation Functions?
-
-The 9 animation functions: `advance`, `step`, `move`, `tint`, `fill`, `shade`, `arrange`, `update`, and `draw`, are used to provide finer control over wall animations.
-
-* `advance`  
-  Internally advances the position of walls based on speed and direction but does not visually update them.
-
-* `step`  
-  Visually updates walls to their calculated positions based on position, thickness, angles, and limits.
-
-* `move`  
-  Does both `advance` and `step` one after another.
-
-* `tint`  
-  Internally changes the color of walls but does not visually update them.
-
-* `fill`  
-  Visually updates wall colors.
-
-* `shade`  
-  Does both `tint` and `fill` one after another.
-
-* `arrange`  
-  Union of `advance` and `tint`. This performs an internal update but keeps everything looking visually the same.
-
-* `update`  
-  Union of `step` and `fill`. Performs an update on all wall aspects.
-
-* `draw`  
-  Union of `arrange` and `update`. Does all of the above.
-
-Animation functions with an `<mFrameTime>` argument are usually called continuously in `onUpdate` or `onInput`.
-
+> 
 # Freezing Parameters
 
 When a level increments, none of the walls currently around the player suddenly speed up. All walls remain at the same speed until new walls are spawned. However, PolyWall dynamically calculates its speed values which means that walls will instantly speed up the moment a level increments. To prevent this from happening, parameters can be frozen and updated manually:
