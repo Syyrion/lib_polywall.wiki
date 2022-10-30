@@ -4,8 +4,8 @@
 - [Creating and Indexing Layers](#creating-and-indexing-layers)
 - [Configuring Layers](#configuring-layers)
 - [Creating Layers *Fast*](#creating-layers-fast)
-- [Regularized Walls](#regularized-walls)
-- [Proportionalized Walls](#proportionalized-walls)
+- [Regularized Layers](#regularized-layers)
+- [Proportionalized Layers](#proportionalized-layers)
 - [Creating Walls](#creating-walls)
 - [Overriding `cWall()`](#overriding-cwall)
 - [Freezing Parameters](#freezing-parameters)
@@ -59,11 +59,6 @@ Set the cartesian transformation of vertex 0 of layer 4.
 PW[4].vertex[0].pol:set(function(x, y) return x * 0.5, y * 0.5 end)
 ```
 
-Get the alpha channel of vertex 2 of layer 2, -1.
-```lua
-PW[2][-1].vertex[2].ch.a:get()
-```
-
 # Creating Layers *Fast*
 
 Recursively create layers using the template function.
@@ -80,7 +75,7 @@ This creates 2 layers on the root layer. Then it creates 3 layers on each of tho
     <img src="images/recursiveexample.png">
 </p>
 
-# Regularized Walls
+# Regularized Layers
 
 Set up a regular hexagon on the root layer.
 ```lua
@@ -93,7 +88,7 @@ PW:template(2, 3)
 PW:regularize(2, 3, -0.25)
 ```
 
-# Proportionalized Walls
+# Proportionalized Layers
 
 Set up an irregular pentagon on layer 2 with one side's arc length half as long as the others and an angle offset of 0.5 radians. 
 ```lua

@@ -1,126 +1,111 @@
 **A description of every function and parameter of the PolyWall class and all of its extension classes.**
 
-- [The Discrete Class](#the-discrete-class)
+- [The Cascade Class](#the-cascade-class)
 - [The Channel Class](#the-channel-class)
-  - [Parameters](#parameters)
   - [Functions](#functions)
-- [The Discrete Vertex Class](#the-discrete-vertex-class)
-  - [Parameters](#parameters-1)
+- [The Vertex Class](#the-vertex-class)
+  - [Parameters](#parameters)
   - [Functions](#functions-1)
 - [The Quad Vertex Class](#the-quad-vertex-class)
-  - [Parameters](#parameters-2)
+  - [Parameters](#parameters-1)
   - [Functions](#functions-2)
     - [Color Channel Management](#color-channel-management)
     - [Polar Transformation Management](#polar-transformation-management)
     - [Cartesian Transformation Management](#cartesian-transformation-management)
     - [Color Transformation Management](#color-transformation-management)
 - [The Dual Limit Class](#the-dual-limit-class)
-  - [Parameters](#parameters-3)
+  - [Parameters](#parameters-2)
   - [Functions](#functions-3)
 - [The Dual Angle Class](#the-dual-angle-class)
-  - [Parameters](#parameters-4)
+  - [Parameters](#parameters-3)
   - [Functions](#functions-4)
 - [The PolyWall Class](#the-polywall-class)
   - [Special Objects](#special-objects)
-  - [Parameters](#parameters-5)
+  - [Parameters](#parameters-4)
   - [Functions](#functions-5)
     - [Layer Creation and Deletion](#layer-creation-and-deletion)
     - [Wall Creation and Deletion](#wall-creation-and-deletion)
     - [Layer Organization and Arrangement](#layer-organization-and-arrangement)
     - [Wall Movement and Animation](#wall-movement-and-animation)
 
-# The Discrete Class
-  The Discrete class is the most primitive extension class and only manages a single value of a specific type. (Common types are Numeric, Function, and Boolean.) All discrete parameters such as thickness, position, etc. have been given their own class instances which allows them to inherit values from other instances. Each of these discrete classes has five functions.
+# The Cascade Class
+  The Cascade class is the most primitive extension class and only manages a single value of a specific type. (Common types are Numeric, Function, and Boolean.) All parameters such as thickness, position, etc. have been given their own class instances which allows them to inherit values from other instances. Each of these classes has five functions.
 
-* `Discrete:set(val)`  
+* `Cascade:set(val)`  
   Sets the value of class to `<val>`. Setting `<val>` to `nil` or an invalid type will cause the class value to be cleared.
 
-* `Discrete:get()`  
+* `Cascade:get()`  
   Gets the class value. If the class has no value, the function will return the superclass value.
 
-* `Discrete:rawget()`  
+* `Cascade:rawget()`  
   Gets the raw class value. Ignores inheritance.
 
-* `Discrete:define(fn)`  
-  Defines a class's value to be a function. This function will be called every time the value needs to be assessed. The function provided cannot have any arguments and must always return one and only one value that is of the same type of the class (i.e. if the class is a Discrete Numeric class, the function must return one number).
+* `Cascade:define(fn)`  
+  Defines a class's value to be a function. This function will be called every time the value needs to be assessed. The function is allowed to take arguments which can be set when calling `Cascade:get()`. Defining with a function that returns more than one value or a value that is of the wrong type is undefined behavior. 
 
-* `Discrete:freeze()`  
+* `Cascade:freeze()`  
   Sets the value of the class to be it's closest inherited value. This function is equivalent to running:
     ```lua
-    Discrete:set(nil)
-    Discrete:set(Discrete:get())
+    Cascade:set(nil)
+    Cascade:set(Cascade:get())
     ```
 
 ---
 # The Channel Class
 
-The Channel class contains four [Discrete Numeric](#the-discrete-class) classes, one for each color channel. It also provides some functions to modify those four Discrete classes simultaneously.
-
-## Parameters
-These four channels are [Discrete Numeric](#the-discrete-class) classes.
-
-* `Channel.r`
-  * The red (`r`) channel.
-  * Its default value is defined by the red channel of the level's main color.
-
-* `Channel.g`
-  * The green (`g`) channel.
-  * Its default value is defined by the green channel of the level's main color.
-
-* `Channel.b`
-  * The blue (`b`) channel.
-  * Its default value is defined by the blue channel of the level's main color.
-
-* `Channel.a`
-  * The alpha (`a`) channel.
-  * Its default value is defined by the alpha channel of the level's main color.
-
+The Channel class is a special cascading class designed to handle colors.
 
 ## Functions
 
-* `Channel:set(r, g, b, a)`  
-  Sets the `r`, `g`, `b`, and `a` channels to `<r>`, `<g>`, `<b>`, and `<a>`, respectively.
+* `Channel:setcolor(r, g, b)`  
+  Sets the red, green, and blue channels. The alpha channel is untouched.
 
 * `Channel:sethsv(h, s, v)`  
-  Sets the `r`, `g`, and `b` channels according to the hue, saturation, and value of `<h>`, `<s>`, and `<v>`. The alpha channel is ignored.
+  Sets the red, green, and blue channels using the HSV color space. The alpha channel is untouched.
+
+* `Channel:setalpha(a)`  
+  Sets the alpha channel.
+
+* `Channel:set(r, g, b, a)`  
+  Sets the red, green, blue, and alpha channels.
 
 * `Channel:get()`  
-  Returns the values of the `r`, `g`, `b`, and `a` channels in that order.
+  Returns the red, green, blue, and alpha channels in that order.
 
 * `Channel:rawget()`  
   Same as above but ignores inheritance.
 
-* `Channel:define(rfn, gfn, bfn, afn)`  
-  Defines the `r`, `g`, `b`, and `a` channels to the functions `<rfn>`, `<gfn>`, `<bfn>`, and `<afn>`, respectively.
+* `Channel:define(fn)`  
+  Defines the color to a function. The function is allowed to take arguments which can be set when calling `Cascade:get()`. The function must return 4 numbers for red, green, blue, and alpha. Returning anything else is undefined behavior.
 
 * `Channel:freeze()`  
-  Sets the `r`, `g`, `b`, and `a` channels to their closest inherited values.
+  Sets the channel to its closest inherited values.
 
 ---
-# The Discrete Vertex Class
-The Discrete Vertex class is mostly just a wrapper class that packages three transformation functions and a color channel class together.
+# The Vertex Class
+The Vertex class is mostly just a wrapper class that packages three transformation functions and a color channel class together.
 
 ## Parameters
 
-* `DiscreteVertex.ch`
+* `Vertex.ch`
   * This is a [Channel](#the-channel-class) class.
-* `DiscreteVertex.pol`
+* `Vertex.pol`
   * The polar transformation parameter.
-  * This is a [Discrete Function](#the-discrete-class) class.
+  * This is a [cascading function](#the-cascade-class) class.
   * Its default value is the function:
     ```lua
     function (r, a) return r, a end
     ```
-* `DiscreteVertex.cart`
+* `Vertex.cart`
   * The cartesian transformation parameter.
-  * This is a [Discrete Function](#the-discrete-class) class.
+  * This is a [cascading function](#the-cascade-class) class.
   * Its default value is the function:
     ```lua
     function (x, y) return x, y end
     ```
-* `DiscreteVertex.col`
+* `Vertex.col`
   * The color transformation parameter.
-  * This is a [Discrete Function](#the-discrete-class) class.
+  * This is a [cascading function](#the-cascade-class) class.
   * Its default value is the function:
     ```lua
     function (r, g, b, a) return r, g, b, a end
@@ -128,8 +113,8 @@ The Discrete Vertex class is mostly just a wrapper class that packages three tra
 
 ## Functions
 
-* `DiscreteVertex:result(...)`  
-  Returns the `r`, `g`, `b`, and `a` channels of the channel parameter with the color transformation applied. Any arguments passed to the variadic are passed to the color transformation function starting at the 5th parameter.
+* `Vertex:result()`  
+  Returns the `r`, `g`, `b`, and `a` channels of the channel parameter with the color transformation applied.
 
 > For more on transformation functions, visit [Transformations](Transformations).
 
@@ -138,7 +123,7 @@ The Discrete Vertex class is mostly just a wrapper class that packages three tra
 
 ## Parameters
 
-These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
+These four verticies are [Vertex](#the-vertex-class) classes.
 
 * `QuadVertex[0]`
 * `QuadVertex[1]`
@@ -149,20 +134,26 @@ These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
 
 ### Color Channel Management
 
-* `QuadVertex:chset(r, g, b, a)`  
-  Sets all channels of all 4 verticies to `<r>`, `<g>`, `<b>`, and `<a>`.
+* `QuadVertex:chsetcolor(r, g, b)`  
+  Sets the red, green, and blue channels of all 4 verticies. The alpha channel is untouched.
+
+* `QuadVertex:chsetalpha(a)`  
+  Sets the alpha channel of all 4 verticies.
 
 * `QuadVertex:chsethsv(h, s, v)`  
-  Sets all channels of all 4 verticies to the hue, saturation, and value of `<h>`, `<s>`, and `<v>`. Alpha channels are ignored.
+  Sets the red, green, and blue channels of all 4 verticies using the HSV color space. The alpha channel is untouched.
+
+* `QuadVertex:chset(r, g, b, a)`  
+  Sets the channels of all 4 verticies.
 
 * `QuadVertex:chget()`  
-  Returns 16 values: the `r`, `g`, `b`, and `a` channel values of vertex 0, then 1, then 2, and finally 3.
+  Returns 16 values: the red, green, blue, and alpha channel values of vertex 0, then 1, then 2, and finally 3.
 
 * `QuadVertex:chrawget()`  
   Same as above but ignores inheritance.
 
 * `QuadVertex:chdefine(fn)`  
-  Defines all 4 verticies to the function `<fn>`.
+  Defines all 4 verticies to a function. Definition function rules still apply.
   
 * `QuadVertex:chfreeze()`  
   Sets all channels of all 4 verticies to their closest inherited values.
@@ -170,7 +161,7 @@ These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
 ### Polar Transformation Management
 
 * `QuadVertex:polset(pol)`  
-  Sets the polar transformation of all 4 verticies to `<pol>`.
+  Sets the polar transformation of all 4 verticies.
 
 * `QuadVertex:polget()`  
   Returns the polar transformations of verticies 0, 1, 2, and 3 in that order.
@@ -179,7 +170,7 @@ These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
   Same as above but ignores inheritance.
 
 * `QuadVertex:poldefine(fn)`  
-  Defines the polar transformation function of all 4 verticies to the function `<fn>`.
+  Defines the polar transformation function of all 4 verticies to a function. Definition function rules still apply.
 
 * `QuadVertex:polfreeze()`  
   Sets the polar transformation of all 4 verticies to the closest inherited value.
@@ -187,7 +178,7 @@ These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
 ### Cartesian Transformation Management
 
 * `QuadVertex:cartset(cart)`  
-  Sets the cartesian transformation of all 4 verticies to `<cart>`.
+  Sets the cartesian transformation of all 4 verticies.
 
 * `QuadVertex:cartget()`  
   Returns the cartesian transformations of verticies 0, 1, 2, and 3 in that order.
@@ -196,7 +187,7 @@ These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
   Same as above but ignores inheritance.
 
 * `QuadVertex:cartdefine(fn)`  
-  Defines the cartesian transformation function of all 4 verticies to the function `<fn>`.
+  Defines the cartesian transformation function of all 4 verticies to a function. Definition function rules still apply.
 
 * `QuadVertex:cartfreeze()`  
   Sets the cartesian transformation of all 4 verticies to the closest inherited value.
@@ -204,7 +195,7 @@ These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
 ### Color Transformation Management
 
 * `QuadVertex:colset(col)`  
-  Sets the color transformation of all 4 verticies to `<col>`.
+  Sets the color transformation of all 4 verticies.
 
 * `QuadVertex:colget()`  
   Returns the color transformations of verticies 0, 1, 2, and 3 in that order.
@@ -213,7 +204,7 @@ These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
   Same as above but ignores inheritance.
 
 * `QuadVertex:coldefine(fn)`  
-  Defines the color transformation function of all 4 verticies to the function `<fn>`.
+  Defines the color transformation function of all 4 verticies to a function. Definition function rules still apply.
 
 * `QuadVertex:colfreeze()`  
   Sets the color transformation of all 4 verticies to the closest inherited value.
@@ -224,7 +215,7 @@ These four verticies are [DiscreteVertex](#the-discrete-vertex-class) classes.
 Limits determine the radial range where walls can appear. Walls always start at the `origin` limit (unless otherwise specified) and move towards the `extent` limit. If a wall's thickness or position causes it to exceed its limits, it is culled by those limits.
 
 ## Parameters
-These two parameters are [Discrete Numeric](#the-discrete-class) classes.  
+These two parameters are [cascading numeric](#the-cascade-class) classes.  
 
 * `DualLimit.origin`
   * Its default value is 1600.
@@ -251,7 +242,7 @@ Returns the `origin` limit and the `extent` limit in that order.
 
 * `DualLimit:swap()`  
 Swaps the values of each limit. This causes the direction of walls to reverse.
-> **WARNING**: Swapping does not swap parameter definition functions. Parameters that are defined by a function are unaffected by swapping. This will be addressed in a future update.
+> **WARNING**: Swapping literally swaps the origin and extent angles so all downstream angles will also be affected.
 
 * `DualLimit:order()`  
 Returns both limits in order from smaller to larger.
@@ -265,7 +256,7 @@ Returns 1 if the `origin` limit is greater than or equal to the `extent` limit, 
 Angles determine the shape of walls. There are two, one for the left side and one for the right side of the wall. The `origin` angle governs the radial axis of verticies 0 and 3 while the `extent` angle governs the radial axis of verticies 1 and 2. Both angles can be offset by the `offset` parameter.
 
 ## Parameters
-These three parameters are [Discrete Numeric](#the-discrete-class) classes.  
+These three parameters are [cascading numeric](#the-cascading-class) classes.  
 They all have default values of 0.
 
 * `DualAngle.origin`
@@ -315,15 +306,15 @@ The PolyWall class contains functions that operate directly on layers. They are 
 ## Parameters
 
 * `PolyWall.thickness`
-  * This is a [Discrete Numeric](#the-discrete-class) class.
+  * This is a [cascading numeric](#the-cascade-class) class.
   * Its default value is `THICKNESS` or 40.  
 
 * `PolyWall.speed`
-  * This is a [Discrete Numeric](#the-discrete-class) class.
+  * This is a [cascading numeric](#the-cascade-class) class.
   * Its default value is defined by the level's current speed and difficulty multipliers.
   
 * `PolyWall.position`
-  * This is a [Discrete Numeric](#the-discrete-class) class
+  * This is a [cascading numeric](#the-cascade-class) class
   * Unlike other parameters, position does not inherit its value from the superclass layer but the current layer's origin limit value. For example, if the current layer's origin limit is 1600 (the default) then position will inherit the value of 1600.
 
 * `PolyWall.vertex`
@@ -448,5 +439,3 @@ The PolyWall class contains functions that operate directly on layers. They are 
   Sorts wall CW handles such that lower numbered handles are moved to lower layers and higher numbered handles to higher layers. The order can be reversed by setting the `<decending>` parameter to true. Enables wall layering based on layer indicies. Only affects currently existing walls so this function should be run regularly to maintain proper layering. (However, do not run this function too frequently as it is very computationally expensive.) Layering of walls within a single layer is unstable and will very likely change. MockPlayers are also affected and will always be prioritized above walls within their own layers. Layers closer to the root layer are prioritized above deeper layers.
 
 > **IMPORTANT**: This is the only function that affects layers in between the current layer and all layers `<depth>` layers deep.
-
-> **WARNING**: Sorting does not update the collision state of walls so solid and non-solid walls will get shuffled around. This problem will be addressed in a future update.
