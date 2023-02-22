@@ -8,9 +8,7 @@
   - [Rear Edge | Line (V2, V3)](#rear-edge--line-v2-v3)
   - [Culling](#culling)
 - [Movement](#movement)
-- [Storage and Retreval](#storage-and-retreval)
-  - [Keys](#keys)
-  - [Values](#values)
+- [Accessing Wall Instances](#accessing-wall-instances)
 - [Cheat Sheet](#cheat-sheet)
 
 # Positioning
@@ -43,21 +41,13 @@ If the leading or trailing edge of a wall exceeds the bounds of the origin or ex
 A wall will always start at the origin limit (unless otherwise specified) and move towards the extent limit. If its position exceeds the bounds of `innerlimit - |thickness| < position < outerlimit + |thickness|`, then it is automatically deleted. (The variable `innerlimit` is the value of the smaller limit and the variable `outerlimit` is the value of the larger limit.)
 
 > ### Negative Speeds
-> If the wall has a negative speed, it will move in the reverse direction, but still spawns at the origin limit. However this usually isn't desireable as the wall will spawn at the origin limit and immediately go out of bounds causing it to never appear. A better method is to call `DualLimit:swap()` to switch the locations of the the limits which reverses the "forward" direction.
+> If the wall has a negative speed, it will move in the reverse direction, but still spawns at the origin limit. However this usually isn't desireable as the wall will spawn at the origin limit and immediately go out of bounds causing it to never appear. A better method to create backwards moving walls is to call `DualLimit:swap()` to switch the locations of the the limits which reverses the "forward" direction.
 
 > **IMPORTANT**: The position parameter of a wall always inherits its value from the current layer's origin limit parameter, NOT the previous layer's position like most other parameters. This has the effect of having walls automatically know where to start their movement when spawned even if the origin limit is changed.
 
-# Storage and Retreval
+# Accessing Wall Instances
 
-Every layer contains a unique table which stores information for walls. This table can be assessed with `PolyWall.W`.
-
-## Keys
-
-The keys are tables with a single entry `'K'` which contains the CW handle of the corresponding wall. If the `<depth>` parameter for any wall creation function is zero, it will return one of these tables.
-
-## Values
-
-The values are primitive layers which only store information needed for walls to function. They are in ways similar to layers in that they inherit values, but they cannot create layers or walls and do not have a MockPlayer extension class.
+Every layer contains a unique table which stores wall instances. This table can be assessed with `PolyWall.W`. However it usually isn't recommended to try to find wall instances using this table as using any wall creation function (`wall`, `sWall`, `nWall`, `dWall`) with a `<depth>` of zero will return a reference to the wall instance that can be stored in a variable. These wall instances are primitive layers which only store information needed for walls to function. They are in ways similar to layers in that they inherit values, but they cannot create layers or walls and do not have a MockPlayer extension class.
 
 > **Examples**  
 > Modifying a wall's parameters after creation.  

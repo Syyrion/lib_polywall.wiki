@@ -328,7 +328,7 @@ The PolyWall class contains functions that operate directly on layers. They are 
 
 ## Functions
 
->**A note about recursive functions**: Many of the functions below are recursive. This is indicated by their first argument being the `<depth>` value. This value specifies how many layers deep the function should be run relative to the current layer. For example, if the depth is `2` then the function operation will performed on every layer two layers down from the current layer. Layers in between are unaffected with the exception of `PolyWall:sort(depth, descending)`. An asterisk (*) indicates functions which are recursive.
+>**IMPORTANT**: Many of the functions below are recursive. This is indicated by their first argument being the `<depth>` value. This value specifies how many layers deep the function should be run relative to the current layer. For example, if the depth is `2` then the function operation will performed on every layer two layers down from the current layer. Layers in between are unaffected with the exception of `PolyWall:sort(depth, descending)`. An asterisk (*) indicates functions which are recursive.
 
 ### Layer Creation and Deletion
 
@@ -356,15 +356,15 @@ The PolyWall class contains functions that operate directly on layers. They are 
   | `<lim0>` | `origin` limit
   | `<lim1>` | `extent` limit
 
-> Note that the arguments of this function are commonly repeated amongst other functions that involve the creation of something where values may need to be initialized. This will be indicated by a dagger symbol (†). If such a function has a variadic (`...`), all of these parameters are copied over exactly in this order to the variadic. Otherwise, these parameters will be listed with the same names.
+> **IMPORTANT:** The arguments of this function are commonly repeated amongst other following functions that involve the creation of a wall or layer. These parameters will be listed with the same names.
 
-* `PolyWall:new(...)` †  
+* `PolyWall:new(th, sp, p, r, g, b, a, pol, cart, col, a0, a1, ofs, lim0, lim1)`  
   Creates a new standalone layer. This layer is disconnected from its superclass layer but still inherits its values. In practice, this function is only used once to create a root layer for other layers to branch off of.
 
-* `PolyWall:add(n, ...)` †  
+* `PolyWall:add(n, th, sp, p, r, g, b, a, pol, cart, col, a0, a1, ofs, lim0, lim1)`  
   Creates a new layer with numerical index `<n>` and links it to the current layer.
 
-* `PolyWall:radd(depth, n, ...)` * †  
+* `PolyWall:radd(depth, n, th, sp, p, r, g, b, a, pol, cart, col, a0, a1, ofs, lim0, lim1)` *  
   Same as `add` but acts recursively.
 
 * `PolyWall:remove(n)`  
@@ -388,23 +388,23 @@ The PolyWall class contains functions that operate directly on layers. They are 
   Removes all walls.  
   **Legacy name:** `rrmWall`
 
-* `PolyWall:wall(depth, t, ...)` * †  
+* `PolyWall:wall(depth, t, th, sp, p, r, g, b, a, pol, cart, col, a0, a1, ofs, lim0, lim1)` *  
   Creates walls. The mode `<t>` can be one of three strings `'s'`, `'n'`, or `'d'` indicating the type of wall to be spawned. If depth is zero, returns the key of the created wall.
 
-* `PolyWall:sWall(depth, ...)` * †  
-  Creates a standard wall. If depth is zero, returns the key of the created wall.
+* `PolyWall:sWall(depth, th, sp, p, r, g, b, a, pol, cart, col, a0, a1, ofs, lim0, lim1)` *  
+  Creates a standard wall. If depth is zero, returns the instance of the created wall.
 
-* `PolyWall:nWall(depth, ...)` * †  
-  Creates a non-solid wall. If depth is zero, returns the key of the created wall.
+* `PolyWall:nWall(depth, th, sp, p, r, g, b, a, pol, cart, col, a0, a1, ofs, lim0, lim1)` *  
+  Creates a non-solid wall. If depth is zero, returns the instance of the created wall.
 
-* `PolyWall:dWall(depth, ...)` * †  
-  Creates a deadly wall. If depth is zero, returns the key of the created wall.
+* `PolyWall:dWall(depth, th, sp, p, r, g, b, a, pol, cart, col, a0, a1, ofs, lim0, lim1)` *  
+  Creates a deadly wall. If depth is zero, returns the instance of the created wall.
 > For more on wall keys, visit [Walls](Walls)
 
-* `PolyWall:pivotCap(depth, r, g, b, a, pol, cart, col, a0, a1, ofs)` * †  
+* `PolyWall:pivotCap(depth, r, g, b, a, pol, cart, col, a0, a1, ofs)` *  
   Creates a non-solid imitation of a section of the center polygon cap.
 
-* `PolyWall:pivotBorder(depth, r, g, b, a, pol, cart, col, a0, a1, ofs)` * †  
+* `PolyWall:pivotBorder(depth, r, g, b, a, pol, cart, col, a0, a1, ofs)` *  
   Creates a non-solid imitation of a section of the center polygon border.
 
 * `PolyWall:hasWalls(depth)` *  
@@ -416,13 +416,13 @@ The PolyWall class contains functions that operate directly on layers. They are 
   Creates `<n>` layers with indicies `0, 1, ... , n - 2, n - 1`.
 
 * `PolyWall:regularize(depth, shape, ofs)` *  
-  Modifies the `origin` and `extent` angles of the layers `0, 1, ... , shape - 2, shape - 1` such that they take the shape of a regular polygon with angle offset `<ofs>`. Any layers that aren't included in the sequence are ignored. The `<shape>` parameter must be a valid side count, otherwise it will default to the level's current side count.
+  Modifies the `origin` and `extent` angles of the layers `0, 1, ... , shape - 2, shape - 1` such that they take the shape of a regular polygon with angle offset `<ofs>`. Any layers that aren't included in the sequence are ignored. The `<shape>` parameter must be a valid side count.
 
-* `PolyWall:distribute(depth, shape, ofs)` *  
-  Modifies the `offset` angles of the layers `0, 1, ... , shape - 2, shape - 1` such that they are evenly distributed from 0 to 2π with angle offset `<ofs>`.
+* `PolyWall:distribute(depth, n, ofs)` *  
+  Modifies the `offset` angles of the layers `0, 1, ... , n - 2, n - 1` such that they are evenly distributed from 0 to 2π with angle offset `<ofs>`.
 
 * `PolyWall:proportionalize(depth, ofs, ...)` *  
-  Modifies the `origin` and `extent` angles of layers in proportion to a ratio provided in the variadic (`...`) with angle offset `<ofs>`. The range of layers affected is `0, 1, ... , #{...} - 2, #{...} - 1`. (`#{...}` symbolizes the length of the ratio). The sum of all numbers in the ratio must be greater than zero but individual numbers in the ratio can equal zero. (They'll just have an arc length of zero making them invisible.)
+  Modifies the `origin` and `extent` angles of layers in proportion to a ratio provided in the variadic (`...`) with angle offset `<ofs>`. The range of layers affected is `0, 1, ... , n - 2, n - 1` where `n` is the length of the ratio. The sum of all numbers in the ratio must be greater than zero but individual numbers in the ratio can equal zero. (They'll just have an arc length of zero making them invisible.)
 
 ### Wall Movement and Animation
 

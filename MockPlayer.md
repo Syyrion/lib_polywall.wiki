@@ -68,8 +68,8 @@ MockPlayers are non-solid fake players that can be customized and transformed. T
   | `<cart>` | Cartesian transformation (all verticies)
   | `<col>` | Color transformation (all verticies)
 
-* `MockPlayer:new(...)`  
-  Creates a new standalone layer. This layer is disconnected from its superclass layer but still inherits its values. In practice, it is indirectly used when the PolyWall class creates layers to ensure that the MockPlayer layer structure is identical to itself. It's arguments are exactly the same as `MockPlayer:construct`.
+* `MockPlayer:new(parent, a0, ofs, d, h, w, r, g, b, a, pol, cart, col)`  
+  Creates a new standalone layer. This layer is disconnected from its superclass layer but still inherits its values. In practice, it is indirectly used when the PolyWall class creates layers to ensure that the MockPlayer layer structure is identical to itself.
 
 * `MockPlayer:create(depth, ...)` *  
   Creates a MockPlayer. If the depth parameter is 0, returns the MockPlayer object and its key.
