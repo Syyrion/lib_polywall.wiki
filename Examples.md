@@ -49,14 +49,14 @@ Set root layer speed to 30.
 ```lua
 PW.speed:set(30)
 ```
-Set the color of all verticies of layer 0 to red.
+Set the color of all verticies of layer 2 to red.
 ```lua
 PW[2].vertex:chset(255, 0, 0, 255)
 ```
 
 Set the cartesian transformation of vertex 0 of layer 4.
 ```lua
-PW[4].vertex[0].pol:set(function(x, y) return x * 0.5, y * 0.5 end)
+PW[4].vertex[0].cart:set(function(x, y) return x * 0.5, y * 0.5 end)
 ```
 
 # Creating Layers *Fast*
@@ -154,6 +154,8 @@ end)
 
 
 # The SPL Effect
+
+> **WARNING:** This example uses unsupported behavior!
 
 The effect that Super Probably Level uses is free axis scaling. Instead of scaling walls along the usual x or y axis, the level scales along an axis that constantly rotates. This is achieved with transformations by rotating all walls to a certain angle, scaling like usual along the x or y axis, then rotating everything back.
 
